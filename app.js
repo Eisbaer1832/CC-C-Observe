@@ -19,14 +19,20 @@ const server = serve({
         const data = (await req.text()).split(", ");
         const time = Date.now()
         for (let i = 0; i < data.length; i++) {
-            let item = data[i].split(" x")
-          console.log(item)
-          db.query(`
-            INSERT INTO storage (item, count, time)
+          let item = data[i].split(" x")
+          let item_name = item[0]
+          let item_count = Number(item[1])
+
+          const last_value = await db.query(`SELECT count, MAX(time) FROM storage WHERE item = '${item_name}'`).get()["count"];
+          if (last_value != item_count) {
+            db.query(`
+              INSERT INTO storage (item, count, time)
               VALUES (?, ?, ?)
               ON CONFLICT(item, time) DO UPDATE SET
-                count = storage.count + excluded.count
-          `).run(item[0], Number(item[1]), time);
+              count = storage.count + excluded.count
+            `).run(item_name, item_count, time);
+          }
+          
         }
         return Response.json("success");
       },

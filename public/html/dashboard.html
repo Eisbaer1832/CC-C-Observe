@@ -18,12 +18,13 @@
             <div class="row">
                 <!--Stress-->
                 <ore-container variant="dark" style="width: 50%;">
-                    <h2>Systemauslastung</h2>
+                    <h2 style="text-align: center;">Systemauslastung</h2>
+                    <ore-progress-bar id="stress_progress" value="0" max="100" variant="labeled"></ore-progress-bar>
                     <ore-divider></ore-divider>
                     <div class="row">
                         <p id="current_stress"></p> 
-                        <p>/</p>
-                        <p id="current_max_capacity"></p> 
+                        <p> / </p>
+                        <p style="color: var(--ore-color-realms-background-hover)" id="current_max_capacity"></p> 
                     </div>
                 </ore-container>
 
@@ -42,12 +43,16 @@
                             <tr>
                                 <th style="width:10%" scope="col"></th>
                                 <th scope="col">Item</th>
+                                <ore-tooltip side="top">
                                 <th scope="col">Anzahl</th>
+                                    
+                                <th style="width:10%" scope="col"></th>
                             </tr>
                         </thead>
                         <tbody id="item_list"></tbody>
                     </table>
                 </ore-table>
+                <div id="legend"></div>
             </div>
         </div>
 
